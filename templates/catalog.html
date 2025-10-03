@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог - Innomarket{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-theme">Каталог товаров</h1>
+    <div class="d-flex gap-2">
+        <div class="dropdown">
+            <button class="btn btn-theme dropdown-toggle" type="button" id="categoryDropdown" data-bs-toggle="dropdown">
+                Категории
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{ url_for('catalog', category='all', sort_by=sort_by, min_price=min_price, max_price=max_price) }}">Все товары</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('catalog', category='electronics', sort_by=sort_by, min_price=min_price, max_price=max_price) }}">Электроника</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('catalog', category='clothing', sort_by=sort_by, min_price=min_price, max_price=max_price) }}">Одежда</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('catalog', category='home', sort_by=sort_by, min_price=min_price, max_price=max_price) }}">Для дома</a></li>
+            </ul>
+        </div>
+        <div class="dropdown">
+            <button class="btn btn-outline-theme dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown">
+                Сортировка
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{ url_for('catalog', category=category, sort_by='popularity', min_price=min_price, max_price=max_price) }}">По популярности</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('catalog', category=category, sort_by='price_asc', min_price=min_price, max_price=max_price) }}">По возрастанию цены</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('catalog', category=category, sort_by='price_desc', min_price=min_price, max_price=max_price) }}">По убыванию цены</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('catalog', category=category, sort_by='newest', min_price=min_price, max_price=max_price) }}">Сначала новинки</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4 animate-fade-in">
+    <div class="card-header bg-theme-light">
+        <h5 class="mb-0">Фильтры</h5>
+    </div>
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('catalog') }}">
+            <input type="hidden" name="category" value="{{ category }}">
+            <input type="hidden" name="sort_by" value="{{ sort_by }}">
+            <div class="row">
+                <div class="col-md-5">
+                    <label class="form-label">Цена от</label>
+                    <input type="number" class="form-control" name="min_price" value="{{ min_price }}" min="0">
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Цена до</label>
+                    <input type="number" class="form-control" name="max_price" value="{{ max_price }}" min="0">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-theme w-100">Применить</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% for row in product_rows %}
+<div class="row mb-4">
+    {% for product in row %}
+    <div class="col-md-4 mb-4">
+        <div class="card product-card h-100 animate-pop-in">
+            <img src="{{ product[4] or '/static/images/placeholder.jpg' }}" class="card-img-top" alt="{{ product[1] }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ product[1] }}</h5>
+                <p class="card-text">{{ product[2] }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="h5 mb-0 text-theme">{{ product[3] }} ₽</span>
+                    <div class="btn-group">
+                        <form action="{{ url_for('order_product', product_id=product[0]) }}" method="POST">
+                            <button type="submit" class="btn btn-theme btn-sm">
+                                <i class="fas fa-cart-plus me-1"></i> Заказать
+                            </button>
+                        </form>
+                        <button class="btn btn-outline-theme btn-sm add-to-cart" data-product-id="{{ product[0] }}">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                        <button class="btn btn-outline-theme btn-sm add-to-favorites" data-product-id="{{ product[0] }}">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% if product[6] == 1 %}
+            <div class="badge bg-danger position-absolute top-0 start-0 m-2">Новинка</div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+
+{% if product_rows | length == 0 %}
+<div class="text-center py-5">
+    <i class="fas fa-search fa-4x text-theme mb-3"></i>
+    <h3 class="text-theme">Товары не найдены</h3>
+    <p>Попробуйте изменить параметры фильтрации</p>
+</div>
+{% endif %}
+{% endblock %}

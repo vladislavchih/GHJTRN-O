@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Избранное - Innomarket{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-theme">Избранные товары</h1>
+
+{% if product_rows and product_rows[0] %}
+{% for row in product_rows %}
+<div class="row mb-4">
+    {% for product in row %}
+    <div class="col-md-4 mb-4">
+        <div class="card product-card h-100 animate-pop-in">
+            <img src="{{ product[4] or '/static/images/placeholder.jpg' }}" class="card-img-top" alt="{{ product[2] }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ product[2] }}</h5>
+                <p class="card-text">{{ product[5] }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="h5 mb-0 text-theme">{{ product[3] }} ₽</span>
+                    <div class="btn-group">
+                        <form action="{{ url_for('order_product', product_id=product[1]) }}" method="POST">
+                            <button type="submit" class="btn btn-theme btn-sm">
+                                <i class="fas fa-cart-plus me-1"></i> Заказать
+                            </button>
+                        </form>
+                        <button class="btn btn-outline-theme btn-sm add-to-cart" data-product-id="{{ product[1] }}">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                        <button class="btn btn-outline-theme btn-sm remove-from-favorites" data-favorite-id="{{ product[0] }}">
+                            <i class="fas fa-heart-broken"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+{% else %}
+<div class="text-center py-5 animate-fade-in">
+    <i class="fas fa-heart fa-5x text-theme mb-4"></i>
+    <h2 class="text-theme">В избранном пока нет товаров</h2>
+    <p class="mb-4">Добавляйте товары в избранное, чтобы не потерять их</p>
+    <a href="{{ url_for('catalog') }}" class="btn btn-theme">
+        <i class="fas fa-shopping-cart me-2"></i> Перейти к покупкам
+    </a>
+</div>
+{% endif %}
+{% endblock %}

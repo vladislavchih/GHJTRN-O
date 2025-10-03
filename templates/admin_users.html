@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Админ-панель - Innomarket{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-purple">Панель администратора</h1>
+
+<div class="card animate-fade-in">
+    <div class="card-header bg-purple text-white">
+        <h5 class="mb-0">Список пользователей</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Возраст</th>
+                        <th>IP регистрации</th>
+                        <th>Последний IP</th>
+                        <th>Последний вход</th>
+                        <th>Дата регистрации</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user[0] }}</td>
+                        <td>{{ user[1] }}</td>
+                        <td>{{ user[2] if user[2] else 'Не указан' }}</td>
+                        <td>{{ user[3] }}</td>
+                        <td>{{ user[4] if user[4] else 'Нет данных' }}</td>
+                        <td>{{ user[5] if user[5] else 'Нет данных' }}</td>
+                        <td>{{ user[6] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль - Innomarket{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-theme text-white mb-4 animate-slide-in-left">
+            <div class="card-body text-center">
+                <img src="{{ avatar }}" alt="Аватар" class="rounded-circle mb-3 avatar-img animate-pop-in">
+                <h4>{{ full_name if full_name else name }}</h4>
+                <p class="mb-0">@{{ name }}</p>
+                <p class="mb-0">
+                    <i class="fas fa-{{ 'mars' if gender == 'male' else 'venus' }} me-1"></i>
+                    {{ 'Мужской' if gender == 'male' else 'Женский' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-4 animate-slide-in-left">
+            <div class="card-header bg-theme-light">
+                <h5 class="mb-0">Статистика</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Заказов:</span>
+                    <strong class="text-theme">{{ orders_count }}</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Сумма заказов:</span>
+                    <strong class="text-theme">{{ "%.2f"|format(orders_total) }} ₽</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card mb-4 animate-slide-in-right">
+            <div class="card-header bg-theme-light">
+                <h5 class="mb-0">Настройки профиля</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Аватар</label>
+                        <input type="file" class="form-control" name="avatar" accept="image/*">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Полное имя</label>
+                        <input type="text" class="form-control" name="full_name" value="{{ full_name if full_name else '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Возраст</label>
+                        <input type="number" class="form-control" name="age" value="{{ age if age else '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пол</label>
+                        <select class="form-select" name="gender">
+                            <option value="male" {{ 'selected' if gender == 'male' }}>Мужской</option>
+                            <option value="female" {{ 'selected' if gender == 'female' }}>Женский</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Тема оформления</label>
+                        <select class="form-select" name="theme">
+                            <option value="purple" {{ 'selected' if theme == 'purple' }}>Фиолетовая</option>
+                            <option value="blue" {{ 'selected' if theme == 'blue' }}>Синяя</option>
+                            <option value="green" {{ 'selected' if theme == 'green' }}>Зеленая</option>
+                            <option value="dark" {{ 'selected' if theme == 'dark' }}>Темная</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-theme">Обновить профиль</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card animate-slide-in-right">
+            <div class="card-header bg-theme-light">
+                <h5 class="mb-0">Информация об аккаунте</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th>Последний вход:</th>
+                        <td>{{ last_login }}</td>
+                    </tr>
+                    <tr>
+                        <th>Дата регистрации:</th>
+                        <td>{{ reg_time }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

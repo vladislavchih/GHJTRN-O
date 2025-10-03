@@ -1,0 +1,8 @@
+
+[data-theme="purple"] {
+    --primary-color: #6a11cb;
+    --secondary-color: #8a2be2;
+    --light-color: #e6e6fa;
+    --dark-color: #4b0082;
+    --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}

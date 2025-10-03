@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Innomarket{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-gradient-purple text-white py-5 rounded-4 mb-5 animate-fade-in">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Добро пожаловать в Innomarket</h1>
+                <p class="lead mb-4">Откройте для себя мир качественных товаров по выгодным ценам. Мы заботимся о каждом клиенте!</p>
+                <a href="{{ url_for('catalog') }}" class="btn btn-light btn-lg px-4 py-2 rounded-pill animate-pulse">
+                    <i class="fas fa-shopping-cart me-2"></i> Начать покупки
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{{ url_for('static', filename='images/hero.png') }}" alt="Innomarket" class="img-fluid animate-float">
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mb-5">
+    <h2 class="mb-4 text-center text-purple">Новинки</h2>
+    <div class="row">
+        {% for product in new_products %}
+        <div class="col-md-4 mb-4">
+            <div class="card product-card h-100 animate-slide-in-left">
+                <img src="{{ product[4] or '/static/images/placeholder.jpg' }}" class="card-img-top" alt="{{ product[1] }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product[1] }}</h5>
+                    <p class="card-text">{{ product[2] }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-purple">{{ product[3] }} ₽</span>
+                        <form action="{{ url_for('order_product', product_id=product[0]) }}" method="POST">
+                            <button type="submit" class="btn btn-purple">
+                                <i class="fas fa-cart-plus me-1"></i> Заказать
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="mb-4 text-center text-purple">Популярные товары</h2>
+    <div class="row">
+        {% for product in popular_products %}
+        <div class="col-md-4 mb-4">
+            <div class="card product-card h-100 animate-slide-in-right">
+                <img src="{{ product[4] or '/static/images/placeholder.jpg' }}" class="card-img-top" alt="{{ product[1] }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product[1] }}</h5>
+                    <p class="card-text">{{ product[2] }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 mb-0 text-purple">{{ product[3] }} ₽</span>
+                        <form action="{{ url_for('order_product', product_id=product[0]) }}" method="POST">
+                            <button type="submit" class="btn btn-purple">
+                                <i class="fas fa-cart-plus me-1"></i> Заказать
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="bg-light-purple py-5 rounded-4 animate-fade-in">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4 mb-md-0">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-truck fa-3x text-purple"></i>
+                </div>
+                <h4 class="text-purple">Быстрая доставка</h4>
+                <p>Доставляем заказы по всей России в кратчайшие сроки</p>
+            </div>
+            <div class="col-md-4 mb-4 mb-md-0">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-shield-alt fa-3x text-purple"></i>
+                </div>
+                <h4 class="text-purple">Гарантия качества</h4>
+                <p>Все товары проходят тщательную проверку перед отправкой</p>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-headset fa-3x text-purple"></i>
+                </div>
+                <h4 class="text-purple">Поддержка 24/7</h4>
+                <p>Наша служба поддержки всегда готова помочь вам</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+
+[data-theme="green"] {
+    --primary-color: #43a047;
+    --secondary-color: #66bb6a;
+    --light-color: #e8f5e9;
+    --dark-color: #2e7d32;
+    --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}

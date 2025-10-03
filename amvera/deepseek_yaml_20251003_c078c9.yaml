@@ -1,0 +1,9 @@
+build:
+  type: python
+  version: "3.11"
+
+deploy:
+  instances: 1
+  resources:
+    memory: 512
+    cpu: 500

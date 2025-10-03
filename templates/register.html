@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - Innomarket{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card animate-pop-in">
+            <div class="card-header bg-theme text-white text-center">
+                <h3 class="mb-0">Создание аккаунта</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Имя пользователя *</label>
+                        <input class="form-control" type="text" name="name" placeholder="Придумайте имя пользователя" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Полное имя</label>
+                        <input class="form-control" type="text" name="full_name" placeholder="Ваше полное имя">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Возраст</label>
+                        <input class="form-control" type="number" name="age" placeholder="Ваш возраст">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пол</label>
+                        <select class="form-select" name="gender">
+                            <option value="male">Мужской</option>
+                            <option value="female">Женский</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль *</label>
+                        <input class="form-control" type="password" name="password" placeholder="Придумайте пароль" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Подтверждение пароля *</label>
+                        <input class="form-control" type="password" name="confirm_password" placeholder="Повторите пароль" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-theme">Зарегистрироваться</button>
+                        <a class="btn btn-outline-theme" href="{{ url_for('login') }}">Уже есть аккаунт</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
